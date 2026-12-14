@@ -5,6 +5,10 @@ permissions:
 
 on:
   workflow_dispatch:
+  # Monthly rebuild on the 1st (01:23 UTC) so the image picks up the latest
+  # Fedora 45 GNOME, kernel and Pocketblue/sm8250 COPR packages.
+  schedule:
+    - cron: '23 1 1 * *'
 
 concurrency:
   group: gnome-build-${{ github.ref }}
